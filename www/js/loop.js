@@ -12,6 +12,7 @@ const clock = new THREE.Clock(); let simT = 0; let speakEnv = 0;
 const tmp = new THREE.Vector3();
 function lerp(a, b, t) { return a + (b - a) * t; }
 function frame() {
+  if (!window.__ff) { window.__ff = 1; window.__stage && window.__stage('first frame rendered'); }
   const dt = Math.min(clock.getDelta(), 0.05);
   const S = STATES[state]; const f = 1 - Math.pow(0.04, dt);
   U.uSpeed.value = lerp(U.uSpeed.value, S.speed * (reduced ? 0.3 : 1), f);
