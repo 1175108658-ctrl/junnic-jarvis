@@ -6,12 +6,12 @@
 </head><body class="dormant">
 <script>
 window.__stageLog=[];
-window.__stage=function(s){window.__stageLog.push(s);var d=document.getElementById('bootlog');if(d){d.textContent=window.__stageLog.join('\n');}};
+window.__stage=function(s){window.__stageLog.push(s);var d=document.getElementById('bootlog');if(d){d.textContent=window.__stageLog.join('\n');if(/ERR|FAIL|REJECT|WATCHDOG/.test(s))d.style.display='block';}};
 window.addEventListener('error',function(e){var t=e.target;if(t&&(t.src||t.href)){window.__stage('LOAD FAIL: '+(t.src||t.href));}else{window.__stage('ERR: '+(e.message||e.type)+' @'+(e.filename||'')+':'+(e.lineno||''));}},true);
 window.addEventListener('unhandledrejection',function(e){window.__stage('REJECT: '+((e.reason&&e.reason.message)||e.reason));});
 setTimeout(function(){if(!window.__ff){window.__stage('WATCHDOG 15s: no first frame');}},15000);
 </script>
-<div id="bootlog" style="position:fixed;top:44px;left:8px;z-index:99999;color:#0f0;font:11px monospace;white-space:pre-wrap;pointer-events:none;max-width:92vw"></div>
+<div id="bootlog" style="display:none;position:fixed;top:44px;left:8px;z-index:99999;color:#0f0;font:11px monospace;white-space:pre-wrap;pointer-events:none;max-width:92vw"></div>
 <script>window.__stage('inline diag ready');</script>
 <canvas id="stage" aria-label="贾维斯核心。点击开始对话，拖动可以旋转。" role="img"></canvas>
 <div class="vignette"></div>

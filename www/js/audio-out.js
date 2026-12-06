@@ -44,3 +44,33 @@ const JV_AUDIO = (() => {
   return { want, optIn, push, flush };
 })();
 window.JV_AUDIO = JV_AUDIO;
+
+/* ---- app-shell guards (only inside Capacitor, see want()) ----
+   1) The local demo brain must never answer in the app: if the live link is not up yet,
+      hold the question, show a connecting note, and send it once the link opens.
+   2) The device text-to-speech voice must never speak in the app: the only voice is the
+      service's own, delivered as audio. speak() becomes typewriter-only. */
+if (JV_AUDIO.want()) {
+  try {
+    speak = (text, onEnd) => {
+      setState('speaking');
+      typeOut('jarvis', text, 55);
+      setTimeout(() => { if (state === 'speaking') setState('idle'); if (onEnd) onEnd(); }, Math.max(1500, text.length * 120));
+    };
+  } catch (_) {}
+  try {
+    const liveHandle = handle;
+    handle = q => {
+      q = (q || '').trim(); if (!q) return;
+      if (typeof live !== 'undefined' && live && live.readyState === 1) return liveHandle(q);
+      openTalk(); typeOut('you', q, 12);
+      typeOut('jarvis', '正在连接贾维斯…', 20);
+      let tries = 0;
+      const iv = setInterval(() => {
+        tries++;
+        if (typeof live !== 'undefined' && live && live.readyState === 1) { clearInterval(iv); liveSend({ type: 'text', text: q }); }
+        else if (tries > 8) { clearInterval(iv); typeOut('jarvis', '暂时连不上云端贾维斯，请检查网络后重试。', 20); }
+      }, 1200);
+    };
+  } catch (_) {}
+}

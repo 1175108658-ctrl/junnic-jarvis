@@ -5,7 +5,7 @@
    When the service is running, the HUD shows what Jarvis really hears and says;
    typed input goes to the same brain. Without it, the demo replies above keep working. */
 let live = null;
-const VOICE_URLS = ['wss://8765-agrdopbsat3ovfoppiqbz6pszy.instabox.tech', 'ws://127.0.0.1:8765'];
+const VOICE_URLS = ['wss://8765-agrdopbsat3ovfoppiqbz6pszy.instabox.tech'];
 let voiceUrlIx = 0;
 function connectVoice() {
   let ws;
