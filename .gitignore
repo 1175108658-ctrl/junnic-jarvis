@@ -1,0 +1,10 @@
+﻿node_modules/
+ios/
+build/
+*.log
+codex-*
+prompt*.txt
+push-house.ps1
+push-result.txt
+*.ipa
+ipa-staging/
